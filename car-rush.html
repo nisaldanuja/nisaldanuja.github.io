@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<title>Car Rush | Nisal Ranasinghe</title>
+<style>
+  :root { color-scheme: dark; --cyan: #42e8d5; --panel: rgba(8, 16, 29, .88); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 18px;
+    background: radial-gradient(circle at 50% 0%, #1d3e58 0, #101b2b 46%, #080d17 100%);
+    color: #f4f8ff; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  }
+  .game-shell { width: min(100%, 520px); }
+  .topbar { display: flex; justify-content: flex-start; margin: 0 2px 14px; }
+  .back-link { color: #a8bdd1; text-decoration: none; font-size: 13px; font-weight: 650; transition: color .2s ease; }
+  .back-link:hover { color: var(--cyan); }
+  .back-link i { margin-right: 7px; }
+  header { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin: 0 2px 12px; }
+  h1 { margin: 0; font-size: clamp(25px, 6vw, 36px); letter-spacing: .08em; line-height: 1; }
+  h1 span { color: var(--cyan); }
+  .tag { color: #a8bdd1; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+  .hud { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .stat { background: var(--panel); border: 1px solid #294056; border-radius: 12px; padding: 9px 12px; }
+  .stat small { display: block; color: #95abc0; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+  .stat strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .stage { position: relative; overflow: hidden; border: 2px solid #37536a; border-radius: 18px; background: #182a25; box-shadow: 0 18px 55px #0008; }
+  canvas { display: block; width: 100%; height: auto; aspect-ratio: 480 / 700; touch-action: none; }
+  .overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 22px; background: #06101abf; text-align: center; backdrop-filter: blur(4px); }
+  .overlay.hidden { display: none; }
+  .dialog { width: min(100%, 310px); padding: 24px 20px; background: #101d2bea; border: 1px solid #47647a; border-radius: 18px; box-shadow: 0 18px 50px #0008; }
+  .dialog h2 { margin: 0 0 8px; font-size: 27px; letter-spacing: .05em; }
+  .dialog p { margin: 0 0 18px; color: #b7c8d8; line-height: 1.5; font-size: 14px; }
+  button { border: 0; border-radius: 12px; color: #07131b; background: var(--cyan); font: 800 14px system-ui, sans-serif; letter-spacing: .08em; padding: 13px 20px; cursor: pointer; box-shadow: 0 5px 0 #209e94; }
+  button:active { transform: translateY(3px); box-shadow: 0 2px 0 #209e94; }
+  .bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 2px 0; color: #a8bdd1; font-size: 12px; }
+  .controls { display: flex; gap: 10px; }
+  .control { width: 66px; height: 52px; padding: 0; font-size: 23px; border-radius: 14px; touch-action: none; user-select: none; }
+  .hint { line-height: 1.4; }
+  @media (min-width: 700px) { .control { width: 72px; height: 48px; } }
+</style>
+</head>
+<body>
+<main class="game-shell">
+  <div class="topbar"><a class="back-link" href="index.html"><i class="fa-solid fa-arrow-left"></i>Back to Portfolio</a></div>
+  <header>
+    <div><div class="tag">Arcade driving challenge</div><h1>CAR <span>RUSH</span></h1></div>
+    <div class="tag">Dodge • Survive • Score</div>
+  </header>
+  <section class="hud" aria-label="Game statistics">
+    <div class="stat"><small>Score</small><strong id="score">0000</strong></div>
+    <div class="stat"><small>Best</small><strong id="best">0000</strong></div>
+    <div class="stat"><small>Speed</small><strong id="speed">1.0x</strong></div>
+  </section>
+  <div class="stage">
+    <canvas id="game" width="480" height="700" aria-label="Car Rush game area"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="dialog">
+        <h2 id="messageTitle">READY?</h2>
+        <p id="messageText">Avoid the traffic and stay on the road. Use ← → or A / D, or the buttons below.</p>
+        <button id="startBtn">START GAME</button>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="hint">Keyboard: <b>← →</b> or <b>A / D</b><br>Mobile: use the arrow buttons</div>
+    <div class="controls">
+      <button class="control" id="leftBtn" aria-label="Move left">◀</button>
+      <button class="control" id="rightBtn" aria-label="Move right">▶</button>
+    </div>
+  </div>
+</main>
+<script>
+(() => {
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const scoreEl = document.getElementById('score');
+  const bestEl = document.getElementById('best');
+  const speedEl = document.getElementById('speed');
+  const overlay = document.getElementById('overlay');
+  const titleEl = document.getElementById('messageTitle');
+  const textEl = document.getElementById('messageText');
+  const startBtn = document.getElementById('startBtn');
+
+  const W = canvas.width, H = canvas.height;
+  const road = { x: 54, w: 372, lanes: 3 };
+  const laneW = road.w / road.lanes;
+  const keys = { left: false, right: false };
+  let player, traffic, particles, score, best, speed, spawnTimer, lineOffset, running, lastTime;
+  best = Number(localStorage.getItem('carRushBest') || 0);
+  bestEl.textContent = String(best).padStart(4, '0');
+
+  function reset() {
+    player = { x: road.x + laneW + laneW / 2 - 24, y: H - 128, w: 48, h: 82, move: 0 };
+    traffic = []; particles = []; score = 0; speed = 1; spawnTimer = 0; lineOffset = 0; lastTime = 0;
+    updateHud();
+  }
+  function updateHud() {
+    scoreEl.textContent = String(Math.floor(score)).padStart(4, '0');
+    bestEl.textContent = String(best).padStart(4, '0');
+    speedEl.textContent = speed.toFixed(1) + 'x';
+  }
+  function roundedRect(c, x, y, w, h, r) {
+    c.beginPath(); c.roundRect(x, y, w, h, r); c.fill();
+  }
+  function drawCar(car, color, isPlayer = false) {
+    const { x, y, w, h } = car;
+    // soft shadow
+    ctx.fillStyle = '#0007'; roundedRect(ctx, x + 3, y + 5, w, h, 11);
+    // body
+    ctx.fillStyle = color; roundedRect(ctx, x, y, w, h, 11);
+    // bumpers
+    ctx.fillStyle = isPlayer ? '#b8fff3' : '#d4dce3';
+    roundedRect(ctx, x + 5, y + 5, w - 10, 8, 4);
+    roundedRect(ctx, x + 5, y + h - 13, w - 10, 8, 4);
+    // windows
+    ctx.fillStyle = isPlayer ? '#173d54' : '#24394b';
+    roundedRect(ctx, x + 8, y + 19, w - 16, 23, 6);
+    ctx.fillStyle = '#8eb7c9'; ctx.globalAlpha = .65;
+    ctx.fillRect(x + 12, y + 22, 4, 16); ctx.globalAlpha = 1;
+    roundedRect(ctx, x + 8, y + 49, w - 16, 13, 4);
+    // wheels
+    ctx.fillStyle = '#10151b';
+    roundedRect(ctx, x - 4, y + 14, 7, 19, 3); roundedRect(ctx, x + w - 3, y + 14, 7, 19, 3);
+    roundedRect(ctx, x - 4, y + h - 33, 7, 19, 3); roundedRect(ctx, x + w - 3, y + h - 33, 7, 19, 3);
+    // lights
+    ctx.fillStyle = isPlayer ? '#f5fff9' : '#ffecad';
+    roundedRect(ctx, x + 6, y + 3, 10, 5, 2); roundedRect(ctx, x + w - 16, y + 3, 10, 5, 2);
+    if (isPlayer) { ctx.fillStyle = '#ff5668'; roundedRect(ctx, x + 6, y + h - 8, 10, 5, 2); roundedRect(ctx, x + w - 16, y + h - 8, 10, 5, 2); }
+  }
+  function drawScene(dt) {
+    // grass and roadside
+    ctx.fillStyle = '#244d3b'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#2d5a43';
+    for (let y = -40 + (lineOffset * .45 % 80); y < H; y += 80) {
+      ctx.fillRect(12, y, 20, 30); ctx.fillRect(W - 32, y + 30, 20, 30);
+    }
+    // road
+    ctx.fillStyle = '#343b45'; ctx.fillRect(road.x, 0, road.w, H);
+    ctx.fillStyle = '#e7d9a6'; ctx.fillRect(road.x + 7, 0, 4, H); ctx.fillRect(road.x + road.w - 11, 0, 4, H);
+    // lane markers
+    ctx.fillStyle = '#dce4e8';
+    for (let lane = 1; lane < road.lanes; lane++) {
+      const x = road.x + lane * laneW - 2;
+      for (let y = -70 + (lineOffset % 110); y < H; y += 110) ctx.fillRect(x, y, 4, 54);
+    }
+    // roadside reflectors
+    for (let y = -30 + (lineOffset % 70); y < H; y += 70) {
+      ctx.fillStyle = '#f4f0d5'; ctx.fillRect(road.x - 12, y, 5, 17); ctx.fillRect(road.x + road.w + 7, y, 5, 17);
+    }
+  }
+  function spawnTraffic() {
+    const lane = Math.floor(Math.random() * road.lanes);
+    const colors = ['#e95c55', '#f2b84b', '#6c91dc', '#b67bd5', '#e7e9ed'];
+    const w = 47, h = 80;
+    traffic.push({ x: road.x + lane * laneW + laneW / 2 - w / 2, y: -h - 8, w, h, color: colors[Math.floor(Math.random() * colors.length)] });
+  }
+  function collide(a, b) {
+    const inset = 8;
+    return a.x + inset < b.x + b.w - inset && a.x + a.w - inset > b.x + inset &&
+           a.y + inset < b.y + b.h - inset && a.y + a.h - inset > b.y + inset;
+  }
+  function endGame() {
+    running = false;
+    best = Math.max(best, Math.floor(score));
+    localStorage.setItem('carRushBest', String(best));
+    updateHud();
+    titleEl.textContent = 'CRASH!';
+    textEl.textContent = `You scored ${Math.floor(score)} points. Try again and beat your best score!`;
+    startBtn.textContent = 'PLAY AGAIN'; overlay.classList.remove('hidden');
+  }
+  function draw() {
+    drawScene();
+    traffic.forEach(car => drawCar(car, car.color));
+    if (player) drawCar(player, '#32d6c4', true);
+    // subtle vignette
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#07101b22'); grad.addColorStop(.5, '#00000000'); grad.addColorStop(1, '#07101b33');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+  }
+  function update(dt) {
+    speed = Math.min(2.7, 1 + score / 650);
+    const worldSpeed = 255 * speed;
+    lineOffset = (lineOffset + worldSpeed * dt) % 110;
+    score += dt * 12 * speed;
+    const moveSpeed = 330;
+    if (keys.left) player.x -= moveSpeed * dt;
+    if (keys.right) player.x += moveSpeed * dt;
+    player.x = Math.max(road.x + 14, Math.min(road.x + road.w - player.w - 14, player.x));
+    spawnTimer -= dt;
+    const interval = Math.max(.48, 1.12 - score / 1800);
+    if (spawnTimer <= 0) { spawnTraffic(); spawnTimer = interval * (.78 + Math.random() * .42); }
+    for (let i = traffic.length - 1; i >= 0; i--) {
+      const car = traffic[i]; car.y += worldSpeed * dt;
+      if (collide(player, car)) { endGame(); return; }
+      if (car.y > H + 20) traffic.splice(i, 1);
+    }
+    updateHud();
+  }
+  function frame(time) {
+    if (!running) return;
+    const dt = Math.min((time - (lastTime || time)) / 1000, .035); lastTime = time;
+    update(dt); draw();
+    if (running) requestAnimationFrame(frame);
+  }
+  function startGame() {
+    reset(); running = true; overlay.classList.add('hidden'); requestAnimationFrame(frame);
+  }
+  function setKey(key, value) {
+    if (key === 'ArrowLeft' || key.toLowerCase() === 'a') keys.left = value;
+    if (key === 'ArrowRight' || key.toLowerCase() === 'd') keys.right = value;
+  }
+  window.addEventListener('keydown', e => {
+    if (['ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
+    setKey(e.key, true);
+    if (!running && (e.key === 'Enter' || e.key === ' ')) startGame();
+  });
+  window.addEventListener('keyup', e => setKey(e.key, false));
+  window.addEventListener('blur', () => { keys.left = keys.right = false; });
+  function bindButton(id, dir) {
+    const el = document.getElementById(id);
+    const down = e => { e.preventDefault(); keys[dir] = true; };
+    const up = e => { e.preventDefault(); keys[dir] = false; };
+    el.addEventListener('pointerdown', down);
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => el.addEventListener(ev, up));
+  }
+  bindButton('leftBtn', 'left'); bindButton('rightBtn', 'right');
+  startBtn.addEventListener('click', startGame);
+  reset(); draw();
+})();
+</script>
+</body>
+</html>
