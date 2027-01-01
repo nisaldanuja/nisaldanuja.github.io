@@ -21,25 +21,6 @@
         /* CSS VARIABLES MANAGEMENT FOR LIGHT/DARK THEMES */
 /* CSS VARIABLES MANAGEMENT - LIGHT MODE IS NOW DEFAULT */
 :root {
-    /* Default Light Mode Theme Colors */
-    --bg-gradient: linear-gradient(135deg, #f1f5f9, #e2e8f0);
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --nav-bg: #ffffff;
-    --card-bg: #ffffff;
-    --border-color: #cbd5e1;
-    --accent-color: #0284c7; 
-    --accent-hover: #0369a1;
-    --btn-bg: #e2e8f0;
-    --btn-hover: #cbd5e1;
-    --input-bg: #f8fafc;
-    --header-gradient: linear-gradient(90deg, #0284c7, #0369a1);
-    --footer-text: #475569;
-    --shadow-color: rgba(148, 163, 184, 0.3);
-}
-
-body.dark-mode {
-    /* Secondary Dark Mode Theme Colors */
     --bg-gradient: linear-gradient(135deg, #0b1a2b, #0f2438);
     --text-main: #e6edf3;
     --text-muted: #9fb3c8;
@@ -54,6 +35,23 @@ body.dark-mode {
     --header-gradient: linear-gradient(90deg, #4cc9f0, #00b4d8);
     --footer-text: #8aa4bd;
     --shadow-color: rgba(0, 0, 0, 0.6);
+}
+
+body.light-mode {
+    --bg-gradient: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --nav-bg: #ffffff;
+    --card-bg: #ffffff;
+    --border-color: #cbd5e1;
+    --accent-color: #0284c7;
+    --accent-hover: #0369a1;
+    --btn-bg: #e2e8f0;
+    --btn-hover: #cbd5e1;
+    --input-bg: #f8fafc;
+    --header-gradient: linear-gradient(90deg, #0284c7, #0369a1);
+    --footer-text: #475569;
+    --shadow-color: rgba(148, 163, 184, 0.3);
 }
         *{margin:0;padding:0;box-sizing:border-box;}
 
@@ -359,7 +357,7 @@ body.dark-mode {
         <a href="calculator.html" target="_blank" title="Calculator"> 
             <i class="fa-solid fa-calculator"></i>
         </a>
-        <a href="https://nisaldanuja.github.io/car-rush.html" target="_blank" rel="noopener" title="Play Car Rush" aria-label="Play Car Rush">
+        <a href="newgames.html" title="Games" aria-label="Games">
             <i class="fa-solid fa-gamepad"></i>
         </a>
     </div>
@@ -370,6 +368,7 @@ body.dark-mode {
     <a href="contact.html">Contact</a>
     <a href="resume.html" target="_blank">Resume</a>
 	<a href="calculator.html" target="_blank">Calculator</a>
+    <a href="newgames.html">Games</a>
 </nav>
 
 <section>
@@ -507,20 +506,16 @@ body.dark-mode {
 </button>
 
 <script>
-// 2. Theme Toggle Logic (Updated for Light Mode Default)
+// Dark mode is the default theme.
 const themeToggleBtn = document.getElementById('themeToggle');
 const themeIcon = themeToggleBtn.querySelector('i');
-
-// Since light mode is default, start with the moon icon so users can switch to dark
 themeIcon.className = 'fa-solid fa-moon';
 
 themeToggleBtn.addEventListener('click', () => {
-    document.body.classList.toggle('dark-mode');
-    if (document.body.classList.contains('dark-mode')) {
-        themeIcon.className = 'fa-solid fa-sun'; // Show sun to switch back to light
-    } else {
-        themeIcon.className = 'fa-solid fa-moon'; // Show moon to switch to dark
-    }
+    document.body.classList.toggle('light-mode');
+    themeIcon.className = document.body.classList.contains('light-mode')
+        ? 'fa-solid fa-sun'
+        : 'fa-solid fa-moon';
 });
 
     // 2. Responsive Scroll Highlight Observer
