@@ -354,7 +354,7 @@
   @media(max-width:768px) { .site-footer .footer-inner { flex-direction:column; text-align:center; } }
 </style>
 </head>
-<body>
+<body class="dark-mode">
 
 <header>
     <h1>Nisal Danuja Ranasinghe</h1>
@@ -441,7 +441,7 @@
 <script>
     const themeToggleBtn = document.getElementById('themeToggle');
     const themeIcon = themeToggleBtn.querySelector('i');
-    themeIcon.className = 'fa-solid fa-moon';
+    themeIcon.className = 'fa-solid fa-sun';
 
     themeToggleBtn.addEventListener('click', () => {
         document.body.classList.toggle('dark-mode');
