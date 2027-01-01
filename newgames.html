@@ -57,6 +57,7 @@
     .game-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:22px; }
     .game-card { position:relative; display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:22px; background:var(--panel); box-shadow:0 12px 35px var(--shadow); text-decoration:none; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .3s ease; animation:fadeUp .7s ease both; }
     .game-card:nth-child(2) { animation-delay:.12s; }
+    .game-card:nth-child(3) { animation-delay:.24s; }
     .game-card:hover { transform:translateY(-7px); border-color:var(--accent); box-shadow:0 20px 44px var(--shadow); }
     .art { position:relative; height:230px; overflow:hidden; isolation:isolate; }
     .art::after { content:""; position:absolute; inset:0; z-index:5; background:linear-gradient(180deg, transparent 55%, rgba(5,13,25,.27)); pointer-events:none; }
@@ -72,6 +73,11 @@
     .speed-line { position:absolute; z-index:2; width:3px; height:52px; border-radius:3px; background:#a1fff4; opacity:.55; animation:moveLine 1.2s linear infinite; }
     .speed-line.one { left:25%; top:22px; animation-delay:-.4s; }.speed-line.two { right:23%; top:70px; animation-delay:-.9s; }.speed-line.three { left:35%; top:125px; animation-delay:-.2s; }
     /* PIXEL QUEST artwork */
+    .snake-art { background:radial-gradient(circle at 50% 50%,#174c70,#0b1a2b 75%); }
+    .snake-art .snake-body { position:absolute;left:35%;top:40%;width:150px;height:74px;border:17px solid #4cc9f0;border-left-color:transparent;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 25px #4cc9f077; }
+    .snake-art .snake-head { position:absolute;left:63%;top:31%;width:42px;height:38px;border-radius:12px;background:#70e2ff;box-shadow:0 0 20px #4cc9f088; }
+    .snake-art .snake-head:before { content:'';position:absolute;right:8px;top:9px;width:5px;height:5px;border-radius:50%;background:#092235;box-shadow:0 12px 0 #092235; }
+    .snake-art .apple { position:absolute;left:23%;top:28%;width:24px;height:24px;border-radius:50%;background:#ff6b7a;box-shadow:0 0 20px #ff6b7a88; }
     .quest-art { background:linear-gradient(180deg,#8ed9df 0%,#c7efc8 66%,#75b77d 100%); }
     .quest-art .sun { position:absolute; width:65px; height:65px; top:27px; right:60px; border-radius:50%; background:#ffe49b; box-shadow:0 0 35px #fff0b2; }
     .mountain { position:absolute; bottom:57px; width:0; height:0; border-left:110px solid transparent; border-right:110px solid transparent; border-bottom:140px solid #68a98d; }
@@ -163,6 +169,16 @@
           <p>Explore colourful worlds, collect glowing gems, jump across platforms and avoid slimes.</p>
           <div class="features"><span><i class="fa-solid fa-gem"></i> Collect gems</span><span><i class="fa-solid fa-earth-americas"></i> 3 worlds</span><span><i class="fa-solid fa-heart"></i> Lives</span></div>
           <div class="play-link"><span>PLAY PIXEL QUEST</span><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+      </a>
+      <a class="game-card" href="snake.html" aria-label="Play Snake Game">
+        <div class="art snake-art" aria-hidden="true"><div class="snake-body"></div><div class="snake-head"></div><div class="apple"></div></div>
+        <div class="card-body">
+          <div class="card-top"><span class="genre">Arcade · Classic</span><span class="number">GAME 03</span></div>
+          <h2>SNAKE GAME</h2>
+          <p>Collect apples, grow longer and avoid your own tail. Grab bonus gems to boost your score!</p>
+          <div class="features"><span><i class="fa-solid fa-apple-whole"></i> Apples</span><span><i class="fa-solid fa-gem"></i> Bonus gems</span><span><i class="fa-solid fa-gauge-high"></i> 5 speeds</span></div>
+          <div class="play-link"><span>PLAY SNAKE</span><i class="fa-solid fa-arrow-right"></i></div>
         </div>
       </a>
     </section>
