@@ -163,8 +163,8 @@
   <script>
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = themeToggle.querySelector('i');
-    let darkMode = false;
-    try { darkMode = localStorage.getItem('portfolioTheme') === 'dark'; } catch (_) {}
+    let darkMode = true;
+    try { darkMode = localStorage.getItem('portfolioTheme') !== 'light'; } catch (_) {}
     if (darkMode) document.body.classList.add('dark-mode');
     updateThemeIcon();
     themeToggle.addEventListener('click', () => {
