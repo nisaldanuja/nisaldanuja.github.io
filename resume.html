@@ -289,6 +289,15 @@
         }
     </style>
     <link rel="icon" type="image/png" href="favicon.png">
+
+<style id="site-footer-shared">
+  .site-footer { width:100%; border-top:1px solid var(--border-color, #1f3a52); margin-top:30px; background:transparent; font-family:'Segoe UI',Arial,sans-serif; }
+  .site-footer .footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; max-width:900px; margin:0 auto; padding:20px; color:var(--footer-text, #8aa4bd); }
+  .site-footer .social-links { display:flex; align-items:center; gap:20px; }
+  .site-footer .social-icon { font-size:24px; color:var(--text-main, #e6edf3); text-decoration:none; transition:transform .3s ease,color .3s ease; }
+  .site-footer .social-icon:hover { color:var(--accent-color, #4cc9f0); transform:translateY(-3px); }
+  @media(max-width:768px) { .site-footer .footer-inner { flex-direction:column; text-align:center; } }
+</style>
 </head>
 <body>
 
@@ -306,8 +315,8 @@
     </div>
 </main>
 
-<footer>
-        <div class="footer-inner">
+<footer class="site-footer">
+	    <div class="footer-inner">
     <p>© 2026 Nisal Ranasinghe | Portfolio Website</p>
 
     <div class="social-links">
@@ -317,8 +326,12 @@
         <a href="https://github.com/nisaldanuja" target="_blank" class="social-icon">
             <i class="fab fa-github"></i>
         </a>
-                <a href="contact.html" target="_blank" class="social-icon">
+        <a href="contact.html" target="_blank" class="social-icon">
             <i class="fa-solid fa-envelope"></i>
+        </a>
+		
+        <a href="calculator.html" target="_blank" class="social-icon">
+            <i class="fa-solid fa-calculator"></i>
         </a>
     </div>
 </footer>
