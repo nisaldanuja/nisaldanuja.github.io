@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Space Invaders | Nisal's Arcade</title>
+<style>
+:root{--bg:#071426;--panel:#0d2038;--cyan:#4cc9f0;--text:#eaf6ff;--muted:#91a9c2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px 12px;background:radial-gradient(ellipse at 50% 0%,#12365a,#071426 65%);color:var(--text);font-family:system-ui,Segoe UI,sans-serif;display:flex;justify-content:center}.wrap{width:min(900px,100%)}a{color:var(--cyan);text-decoration:none}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.brand{font-size:.78rem;letter-spacing:.16em;color:var(--cyan);font-weight:800}header{text-align:center;margin:8px 0 18px}h1{font-size:clamp(2rem,7vw,3.4rem);letter-spacing:.08em;margin:0;text-shadow:0 0 22px #168bd277}header p{font-size:.78rem;letter-spacing:.15em;color:var(--muted);margin:8px 0}.panel{background:linear-gradient(145deg,#102944,#08192c);border:1px solid #4cc9f033;border-radius:20px;padding:clamp(12px,3vw,22px);box-shadow:0 20px 60px #0005}.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}.stat{background:#07182b;border:1px solid #1b3b59;border-radius:12px;padding:9px;text-align:center}.stat small{display:block;color:var(--muted);font-size:.68rem;letter-spacing:.12em}.stat strong{display:block;color:var(--cyan);font-size:1.2rem;font-variant-numeric:tabular-nums}.stage{position:relative;background:#020914;border:1px solid #245477;border-radius:13px;overflow:hidden}canvas{display:block;width:100%;height:auto;touch-action:none}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;background:#020914d9;padding:18px}.overlay.hidden{display:none}.modal{max-width:420px}.modal h2{color:var(--cyan);letter-spacing:.08em;margin:0 0 8px;font-size:clamp(1.4rem,5vw,2.1rem)}.modal p{color:#b7cce0;line-height:1.55;margin:8px 0 17px}button{border:0;border-radius:10px;padding:11px 17px;background:linear-gradient(135deg,#168bd2,#4cc9f0);color:#041426;font-weight:850;letter-spacing:.05em;cursor:pointer}button.secondary{background:#173550;color:#dff5ff;border:1px solid #2b5878}.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:13px 0}.help{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;margin-top:10px}.help b{color:#d9efff}.mobile{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:340px;margin:15px auto 0}.mobile button{font-size:1.15rem;padding:13px 8px;touch-action:none}.mobile .fire{background:linear-gradient(135deg,#65e6ba,#b2ffd9)}footer{text-align:center;color:#68839c;font-size:.72rem;margin-top:15px}@media(min-width:700px){.mobile{display:none}}@media(max-width:430px){.help{justify-content:center;text-align:center}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top"><a href="newgames.html">← Back to Games</a><span class="brand">NISAL'S ARCADE</span></div>
+<header><h1>SPACE INVADERS</h1><p>DEFEND THE GALAXY · CLEAR THE WAVE</p></header>
+<main class="panel">
+<div class="hud"><div class="stat"><small>SCORE</small><strong id="score">00000</strong></div><div class="stat"><small>BEST</small><strong id="best">00000</strong></div><div class="stat"><small>LIVES</small><strong id="lives">♥ ♥ ♥</strong></div></div>
+<div class="stage"><canvas id="game" width="800" height="560" aria-label="Space Invaders game"></canvas><div class="overlay" id="overlay"><div class="modal"><h2 id="messageTitle">READY, PILOT?</h2><p id="message">The invaders are approaching. Move your ship, fire your lasers, and protect the galaxy.</p><button id="start">START GAME</button></div></div></div>
+<div class="actions"><button class="secondary" id="pause">Ⅱ PAUSE</button><button class="secondary" id="restart">↻ RESTART</button></div>
+<div class="help"><span>⌨ <b>← →</b> or <b>A / D</b> to move</span><span><b>SPACE</b> to fire · <b>P</b> to pause</span></div>
+<div class="mobile"><button id="left">◀</button><button class="fire" id="fire">FIRE ●</button><button id="right">▶</button></div>
+</main><footer>© Nisal's Arcade · Stay sharp, pilot.</footer>
+</div>
+<script>
+(()=>{
+const c=document.getElementById('game'),x=c.getContext('2d'),$=id=>document.getElementById(id);
+let score=0,lives=3,best=+(localStorage.getItem('nisalSpaceBest')||0),running=false,paused=false,finished=false;
+let ship,aliens,shots,enemyShots,stars,dir,timer,cooldown,keys={},last=0,raf=0;
+$('best').textContent=String(best).padStart(5,'0');
+function reset(){score=0;lives=3;ship={x:400,y:510};shots=[];enemyShots=[];aliens=[];dir=1;timer=0;cooldown=0;for(let r=0;r<4;r++)for(let col=0;col<10;col++)aliens.push({x:100+col*62,y:82+r*55,row:r,alive:true});stars=Array.from({length:75},()=>({x:Math.random()*800,y:Math.random()*560,s:Math.random()*1.5+.4}));hud();draw()}
+function hud(){$('score').textContent=String(score).padStart(5,'0');$('best').textContent=String(best).padStart(5,'0');$('lives').textContent=Array(lives).fill('♥').join(' ')||'—'}
+function overlay(t,m,b){$('messageTitle').textContent=t;$('message').textContent=m;$('start').textContent=b;$('overlay').classList.remove('hidden')}
+function start(){if(finished)reset();finished=false;running=true;paused=false;$('overlay').classList.add('hidden');$('pause').textContent='Ⅱ PAUSE';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+function end(win){running=false;finished=true;overlay(win?'GALAXY SAVED!':'MISSION FAILED',win?`Amazing work! Final score: ${score}. The galaxy is safe… for now.`:`The invaders broke through. Final score: ${score}. Try again, pilot!`,'PLAY AGAIN')}
+function points(n){score+=n;if(score>best){best=score;localStorage.setItem('nisalSpaceBest',best)}hud()}
+function fire(){if(!running||paused||cooldown>0)return;shots.push({x:ship.x,y:ship.y-20});cooldown=210}
+function drawShip(){x.save();x.translate(ship.x,ship.y);x.fillStyle='#4cc9f0';x.shadowColor='#4cc9f0';x.shadowBlur=14;x.beginPath();x.moveTo(0,-20);x.lineTo(25,12);x.lineTo(9,8);x.lineTo(0,15);x.lineTo(-9,8);x.lineTo(-25,12);x.closePath();x.fill();x.fillStyle='#eaffff';x.fillRect(-4,-5,8,11);x.restore()}
+function drawAlien(a){let color=['#8cffc1','#4cc9f0','#c39bff','#ffcf70'][a.row];x.fillStyle=color;x.shadowColor=color;x.shadowBlur=8;let xx=a.x,yy=a.y;x.fillRect(xx+7,yy,20,5);x.fillRect(xx+2,yy+5,30,13);x.fillRect(xx+7,yy+18,6,6);x.fillRect(xx+21,yy+18,6,6);x.fillStyle='#061526';x.fillRect(xx+8,yy+8,5,5);x.fillRect(xx+21,yy+8,5,5);x.shadowBlur=0}
+function draw(){x.clearRect(0,0,800,560);x.fillStyle='#020914';x.fillRect(0,0,800,560);(stars||[]).forEach(s=>{x.fillStyle=`rgba(170,220,255,${.25+s.s/3})`;x.fillRect(s.x,s.y,s.s,s.s)});x.strokeStyle='#17415d';x.setLineDash([5,9]);x.beginPath();x.moveTo(0,535);x.lineTo(800,535);x.stroke();x.setLineDash([]);if(ship)drawShip();(aliens||[]).forEach(a=>{if(a.alive)drawAlien(a)});x.shadowColor='#4cc9f0';x.shadowBlur=12;x.fillStyle='#b8f5ff';(shots||[]).forEach(s=>x.fillRect(s.x-2,s.y-10,4,13));x.shadowColor='#ff8b70';x.fillStyle='#ff9b78';(enemyShots||[]).forEach(s=>x.fillRect(s.x-3,s.y,6,13));x.shadowBlur=0}
+function loop(now){if(!running)return;let dt=Math.min(40,now-last);last=now;if(!paused){if(keys.ArrowLeft||keys.a||keys.A)ship.x-=.34*dt;if(keys.ArrowRight||keys.d||keys.D)ship.x+=.34*dt;ship.x=Math.max(28,Math.min(772,ship.x));if(keys[' '])fire();cooldown=Math.max(0,cooldown-dt);shots.forEach(s=>s.y-=.62*dt);shots=shots.filter(s=>s.y>-15);enemyShots.forEach(s=>s.y+=.25*dt);enemyShots=enemyShots.filter(s=>s.y<570);
+shots.forEach(s=>aliens.forEach(a=>{if(a.alive&&Math.abs(s.x-a.x-17)<20&&s.y<a.y+27&&s.y+10>a.y){a.alive=false;s.y=-50;points(10)}}));
+enemyShots.forEach(s=>{if(Math.abs(s.x-ship.x)<24&&s.y>ship.y-18&&s.y<ship.y+16){s.y=600;lives--;hud();if(lives<=0)end(false)}});
+let alive=aliens.filter(a=>a.alive);timer+=dt;if(timer>Math.max(105,440-alive.length*7)){timer=0;let speed=Math.min(1.8,.55+(40-alive.length)*.025),edge=false;alive.forEach(a=>{a.x+=dir*14*speed;if(a.x<18||a.x>748)edge=true});if(edge){dir*=-1;alive.forEach(a=>a.y+=18)}if(Math.random()<.55&&alive.length){let shooter=alive[Math.floor(Math.random()*alive.length)];enemyShots.push({x:shooter.x+17,y:shooter.y+25})}}
+if(!alive.length)end(true);else if(alive.some(a=>a.y>ship.y-35))end(false)}
+draw();if(running)raf=requestAnimationFrame(loop)}
+document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key.toLowerCase()==='p'&&running)togglePause()});document.addEventListener('keyup',e=>keys[e.key]=false);
+function togglePause(){if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(paused)overlay('PAUSED','Take a breather, pilot. Resume when ready.','RESUME');else{$('overlay').classList.add('hidden');last=performance.now()}}
+$('start').onclick=()=>{if(paused&&!finished){paused=false;$('overlay').classList.add('hidden');$('pause').textContent='Ⅱ PAUSE';last=performance.now()}else start()};$('pause').onclick=togglePause;$('restart').onclick=()=>{reset();start()};
+function hold(id,key){let b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;if(key===' ')fire()});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[key]=false))}
+hold('left','ArrowLeft');hold('right','ArrowRight');$('fire').addEventListener('pointerdown',e=>{e.preventDefault();fire();keys[' ']=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>$('fire').addEventListener(ev,()=>keys[' ']=false));
+let tx=null;c.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});c.addEventListener('touchmove',e=>{if(tx===null)return;let dx=e.touches[0].clientX-tx;ship.x=Math.max(28,Math.min(772,ship.x+dx*1.7));tx=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',()=>tx=null);
+reset();
+})();
+</script>
+</body></html>
