@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1EYR6J96Z1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-1EYR6J96Z1');
+    </script>
+	
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Nisal Ranasinghe</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* CSS VARIABLES MANAGEMENT FOR LIGHT/DARK THEMES */
+/* CSS VARIABLES MANAGEMENT - LIGHT MODE IS NOW DEFAULT */
+:root {
+    --bg-gradient: linear-gradient(135deg, #0b1a2b, #0f2438);
+    --text-main: #e6edf3;
+    --text-muted: #9fb3c8;
+    --nav-bg: #0f2438;
+    --card-bg: #162d44;
+    --border-color: #1f3a52;
+    --accent-color: #4cc9f0;
+    --accent-hover: #00b4d8;
+    --btn-bg: #1e3a5f;
+    --btn-hover: #2a4b7c;
+    --input-bg: #0b1a2b;
+    --header-gradient: linear-gradient(90deg, #4cc9f0, #00b4d8);
+    --footer-text: #8aa4bd;
+    --shadow-color: rgba(0, 0, 0, 0.6);
+}
+
+body.light-mode {
+    --bg-gradient: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --nav-bg: #ffffff;
+    --card-bg: #ffffff;
+    --border-color: #cbd5e1;
+    --accent-color: #0284c7;
+    --accent-hover: #0369a1;
+    --btn-bg: #e2e8f0;
+    --btn-hover: #cbd5e1;
+    --input-bg: #f8fafc;
+    --header-gradient: linear-gradient(90deg, #0284c7, #0369a1);
+    --footer-text: #475569;
+    --shadow-color: rgba(148, 163, 184, 0.3);
+}
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid var(--border-color);
+            animation: fadeDown 1s ease;
+            transition: border-color 0.3s ease;
+        }
+
+        h1 {
+            font-size: 30px;
+            background: var(--header-gradient);
+            -webkit-background-clip: text;
+            color: transparent;
+            transition: background 0.3s ease;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin-top: 5px;
+            transition: color 0.3s ease;
+        }
+
+        /* Cleaned Header Social Links Container */
+        .header-social-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header-social-links a {
+            color: var(--accent-color);
+            font-size: 24px;
+            text-decoration: none;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .header-social-links a:hover {
+            color: var(--text-main);
+            transform: translateY(-3px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: var(--nav-bg);
+            padding: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.3s ease;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            position: relative;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover { color: var(--accent-color); }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--accent-color);
+            transition: .3s;
+        }
+
+        nav a:hover::after { width: 100%; }
+
+        section {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px 20px;
+            animation: fadeUp 1s ease;
+        }
+
+        h2 {
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+            margin-bottom: 15px;
+            font-size: 22px;
+            transition: border-color 0.3s ease;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease, background 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px var(--shadow-color);
+            border-color: var(--accent-color);
+        }
+        .card:hover p, .card:hover li { color: var(--accent-hover); }
+
+        .card.active-scroll {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px var(--shadow-color);
+            border-color: var(--accent-color);
+        }
+        .card.active-scroll p, .card.active-scroll li { color: var(--accent-hover); }
+
+        ul { padding-left: 20px; }
+
+        .icon {
+            color: var(--accent-color);
+            margin-right: 8px;
+            transition: color 0.3s ease;
+        }
+
+
+        @media (max-width: 768px) {
+            h1 { font-size: 24px; }
+            nav { gap: 10px; padding: 10px; }
+            nav a { font-size: 13px; }
+            section { padding: 20px 15px; }
+            h2 { font-size: 20px; }
+            footer {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header { padding: 30px 10px; }
+            h1 { font-size: 20px; }
+            nav { gap: 8px; }
+            nav a { font-size: 12px; }
+        }
+
+        @keyframes fadeUp{
+            from{opacity:0;transform:translateY(20px);} 
+            to{opacity:1;transform:translateY(0);} 
+        }
+
+        @keyframes fadeDown{
+            from{opacity:0;transform:translateY(-20px);} 
+            to{opacity:1;transform:translateY(0);} 
+        }
+
+        .background_form {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+            
+        .background_form > h2 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            text-align: center;
+            border-left: none !important;
+            transition: color 0.3s ease;
+        }
+
+        .form-group { margin-bottom: 15px; }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 16px;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-color);
+            color: #0b1a2b;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+		
+        footer {
+            width: 100%;
+            border-top: 1px solid var(--border-color);
+            margin-top: 30px;
+            background: transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: var(--footer-text);
+            transition: color 0.3s ease;
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .social-icon {
+            font-size: 24px;
+            color: var(--text-main);
+            transition: transform 0.3s ease, color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* FLOATING THEME TOGGLE BUTTON STYLE */
+        .theme-toggle-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            color: #0b1a2b;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+
+    </style>
+	
+    <link rel="icon" type="image/png" href="favicon.png">
+<meta name="description" content="Explore Nisal Ranasinghe's profile, education, skills, achievements and activities.">
+</head>
+<body>
+
+<header>
+    <h1>Nisal Danuja Ranasinghe</h1>
+    <p>Student | ICT Enthusiast | Leader</p>
+    
+    <div class="header-social-links">
+        <a href="profile.html" target="_blank" title="LinkedIn Profile"> 
+            <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="contact.html" target="_blank" title="Contact Email"> 
+            <i class="fa-solid fa-envelope"></i>
+        </a>
+		
+        <a href="calculator.html" target="_blank" title="Calculator"> 
+            <i class="fa-solid fa-calculator"></i>
+        </a>
+        <a href="newgames.html" title="Games" aria-label="Games">
+            <i class="fa-solid fa-gamepad"></i>
+        </a>
+    </div>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="contact.html">Contact</a>
+    <a href="resume.html" target="_blank">Resume</a>
+	<a href="calculator.html" target="_blank">Calculator</a>
+    <a href="newgames.html">Games</a>
+</nav>
+
+<section>
+    <h2 id="summary"><i class="fa-solid fa-user icon"></i>Profile Summary</h2>
+    <div class="card">
+        <p>Motivated student with strong interests in ICT, leadership, and media activities such as radio presenting and music. Experienced in organizing events and actively participating in school societies.</p>
+    </div>
+
+    <h2><i class="fa-solid fa-id-card icon"></i>Personal Information</h2>
+    <div class="card">
+        <p><strong>Age:</strong> 15</p>
+        <p><strong>Date of Birth:</strong> 24-03-2011</p>
+        <p><strong>Nationality:</strong> Sri Lankan</p>
+        <p><strong>Religion:</strong> Buddhist</p>
+        <p><strong>Location:</strong> Kandy, Sri Lanka</p> 
+    </div>
+
+    <h2 id="education"><i class="fa-solid fa-graduation-cap icon"></i>Education</h2>
+    <div class="card">
+        <p><strong>School:</strong> <b>Lexicon International School – Kandy</b></p>
+        <p>Grade 10 - English Medium</p>
+        <ul>
+            <li>Information Communication Technology</li>
+            <li>Commerce</li>
+            <li>Western Music</li>
+            <li>Mathematics</li>
+            <li>Science</li>
+            <li>Sinhala</li>
+            <li>English</li>
+            <li>Buddhism</li>
+            <li>History</li>
+        </ul>
+    </div>
+
+    <h2 id="skills"><i class="fa-solid fa-lightbulb icon"></i>Skills</h2>
+    <div class="card">
+        <ul>
+            <li>Leadership & Teamwork</li>
+            <li>Event Organization</li>
+            <li>Public Speaking</li>
+            <li>Communication Skills</li>
+            <li>Basic Web Development</li>
+            <li>ICT Knowledge</li>
+        </ul>
+    </div>
+
+    <h2 id="achievements"><i class="fa-solid fa-trophy icon"></i>Achievements</h2>
+    <div class="card">
+        <ul>
+            <li>Western Music - Merit (2024)</li>
+            <li>General Proficiency - Merit (2024)</li>
+            <li>Sinhala Day Singing – 2nd Place (2025)</li>
+            <li>Sinhala Day Oratory – 2nd Place (2025)</li>
+        </ul>
+    </div>
+
+    <h2 id="activities"><i class="fa-solid fa-people-group icon"></i>Leadership & Activities</h2>
+    <div class="card">
+        <ul>
+            <li>Deputy Head Prefect - Dhamma School</li>
+            <li>School Senior Monitor</li>
+            <li>Senior Trumpeter – School Western Band</li>
+            <li>Athletic Team Member</li>
+            <li>Event Organizer - IT Society</li>
+            <li>Astronomy Society Member</li>
+            <li>Announcer - Dhamma School</li>
+            <li>Member of the Drama & Bakthi Gee Team - Dhamma School</li>
+        </ul>
+    </div>
+
+    <h2><i class="fa-solid fa-heart icon"></i>Interests</h2>
+    <div class="card">
+        <ul>
+            <li>Software Engineering</li>
+            <li>Web Development</li>
+            <li>Radio Broadcasting</li>
+            <li>Music & Western Band</li>
+            <li>Religious Studies</li>
+        </ul>
+    </div>
+</section>
+
+
+<section class="background_form">
+    <h2> Get In Touch </h2> 
+
+    <form action="https://formspree.io/f/xeenooyd" method="POST">
+        <div class="form-group">
+            <label>Your Name*</label>
+            <input type="text" name="name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Your Email*</label>
+            <input type="email" name="email" required>
+        </div>
+		
+        <div class="form-group">
+            <label>Your Contact Number</label>
+            <input type="number" name="number">
+        </div>
+
+        <div class="form-group">
+            <label>Message*</label>
+            <textarea name="message" rows="5" required></textarea>
+        </div>
+
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+    
+<footer>
+	    <div class="footer-inner">
+    <p>© 2026 Nisal Ranasinghe | Portfolio Website</p>
+
+    <div class="social-links">
+        <a href="https://www.linkedin.com/in/nisaldanujaranasinghe/" target="_blank" class="social-icon">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://github.com/nisaldanuja" target="_blank" class="social-icon">
+            <i class="fab fa-github"></i>
+        </a>
+        <a href="contact.html" target="_blank" class="social-icon">
+            <i class="fa-solid fa-envelope"></i>
+        </a>
+		
+        <a href="calculator.html" target="_blank" class="social-icon">
+            <i class="fa-solid fa-calculator"></i>
+        </a>
+    </div>
+</footer>
+
+<button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Light and Dark Theme">
+    <i class="fa-solid fa-sun"></i>
+</button>
+
+<script>
+// Dark mode is the default theme.
+const themeToggleBtn = document.getElementById('themeToggle');
+const themeIcon = themeToggleBtn.querySelector('i');
+themeIcon.className = 'fa-solid fa-moon';
+
+themeToggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    themeIcon.className = document.body.classList.contains('light-mode')
+        ? 'fa-solid fa-sun'
+        : 'fa-solid fa-moon';
+});
+
+    // 2. Responsive Scroll Highlight Observer
+    if (window.innerWidth <= 768) {
+        const cards = document.querySelectorAll('.card');
+        
+        const observerOptions = {
+            threshold: 0.7 
+        };
+
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active-scroll');
+                } else {
+                    entry.target.classList.remove('active-scroll');
+                }
+            });
+        }, observerOptions);
+
+        cards.forEach(card => {
+            scrollObserver.observe(card);
+        });
+    }
+</script>
+
+</body>
+</html>
