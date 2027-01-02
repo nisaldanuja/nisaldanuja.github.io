@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Nisal Ranasinghe's portfolio: education, skills, leadership, achievements and projects.">
+<title>Portfolio | Nisal Ranasinghe</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--bg:#071426;--cyan:#4cc9f0;--blue:#168bd2;--text:#eaf6ff;--muted:#b7cce0;--line:#1b6597}
+*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0,#143b60,#071426 58%);color:var(--text);font-family:system-ui,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+.top{position:sticky;top:0;z-index:10;background:#041426ed;backdrop-filter:blur(12px);border-bottom:1px solid #4cc9f044}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:850;white-space:nowrap}.brand b{color:var(--cyan)}.mark{display:inline-grid;place-items:center;width:38px;height:38px;border:2px solid var(--cyan);border-radius:12px;color:var(--cyan);margin-right:8px}
+.links{display:flex;gap:5px}.links a{padding:9px 12px;border-radius:24px;color:#d7eaff;font-size:.9rem}.links a:hover,.links .active{background:#12395a;color:var(--cyan)}
+.menu{display:none;background:#12395a;color:var(--cyan);border:1px solid #4cc9f066;border-radius:8px;padding:9px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;padding:62px 0 48px}.eyebrow{display:inline-block;border:1px solid #3186b8;border-radius:24px;padding:6px 13px;background:#0b2c4b;color:#c8edff}
+h1{font-size:clamp(2.7rem,6vw,4.8rem);line-height:1.08;letter-spacing:-.04em;margin:18px 0 10px}h1 span,.heading span{color:var(--cyan)}
+.role{font-size:clamp(1rem,2vw,1.3rem);font-weight:750;color:#bdeaff}.rule{width:88px;height:4px;background:linear-gradient(90deg,var(--cyan),transparent);margin:20px 0}
+.intro{color:var(--muted);max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:11px 19px;border:1px solid var(--cyan);border-radius:28px;font-weight:800}.primary{background:linear-gradient(120deg,var(--blue),var(--cyan));color:#041426}.secondary{background:#071426}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 24px #168bd255}
+.hero-box{padding:28px;border:1px solid #2479ad;border-radius:22px;background:linear-gradient(145deg,#0e3152,#081a30);box-shadow:0 18px 40px #0006;text-align:center}
+.orbit{width:140px;height:140px;margin:0 auto 18px;border:2px solid #4cc9f077;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 35px #168bd233}.orbit i{font-size:4rem;color:var(--cyan)}
+.hero-box h2{margin:0;font-size:1.2rem}.hero-box p{margin:5px 0;color:var(--muted)}.tags,.skills{display:flex;flex-wrap:wrap;gap:9px}.tags{justify-content:center;margin-top:16px}.tags span,.skill{padding:6px 11px;border:1px solid #2676a8;border-radius:22px;background:#0b2947;color:#d9f2ff;font-size:.85rem}
+section.content{padding:20px 0 35px;scroll-margin-top:85px}.heading{display:flex;align-items:center;gap:14px;margin-bottom:20px}.heading:after{content:"";height:2px;flex:1;background:linear-gradient(90deg,#4cc9f088,transparent)}.heading h2{font-size:clamp(1.5rem,3vw,2rem);margin:0}.heading i{color:var(--cyan);margin-right:8px}
+.panel{padding:22px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(125deg,#0d2b4b,#081a30);box-shadow:0 12px 30px #0003;transition:.25s}.panel:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.panel p{color:#c7dced;margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.timeline{display:grid;gap:16px}.item{display:grid;grid-template-columns:44px 1fr;gap:13px}.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#12395a;border:1px solid #3186b8;color:var(--cyan)}
+.item h3,.panel h3{margin:0 0 3px;font-size:1rem}.item p,.sub{margin:0;color:var(--muted);font-size:.9rem}
+.subjects{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.subjects span{font-size:.82rem;background:#0b2947;border:1px solid #2676a8;border-radius:20px;padding:5px 10px;color:#d9f2ff}
+.skill{display:inline-flex;gap:8px;align-items:center}.skill i{color:var(--cyan)}
+.award{display:flex;gap:12px;align-items:flex-start}.award i{color:var(--cyan);font-size:1.2rem;margin-top:4px}.award strong{display:block}.award span{color:var(--muted);font-size:.9rem}
+.project{display:flex;gap:14px}.project .ico{flex:0 0 44px}.project p{font-size:.9rem;color:var(--muted)}
+.interests{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.interest{text-align:center;padding:16px;border:1px solid var(--line);border-radius:15px;background:#0a213a}.interest i{display:block;color:var(--cyan);font-size:1.45rem;margin-bottom:7px}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px;border-radius:18px;background:linear-gradient(110deg,#0e3b60,#0a2541);border:1px solid #3186b8}.contact h2{margin:0 0 4px}.contact p{margin:0;color:#c5dced}
+.reveal{opacity:0;transform:translateY(16px);transition:.6s}.reveal.show{opacity:1;transform:none}
+footer{margin-top:32px;border-top:1px solid #1677ad;background:#041226;color:#9bb2c8;padding:17px 0;font-size:.83rem}.foot{display:flex;justify-content:space-between;align-items:center;gap:12px}.foot b{color:var(--cyan)}.social{display:flex;gap:15px}.social a{font-size:1.1rem}.social a:hover{color:var(--cyan)}
+@media(max-width:800px){.menu{display:block}.links{display:none;order:3;width:100%;flex-wrap:wrap}.links.open{display:flex}.links a{flex:1;text-align:center}.hero{grid-template-columns:1fr .8fr;gap:18px}}
+@media(max-width:620px){.hero{display:flex;flex-direction:column;align-items:stretch;padding:40px 0 30px}.hero-box{max-width:480px;width:100%;margin:auto}.grid{grid-template-columns:1fr}.interests{grid-template-columns:repeat(2,1fr)}.contact,.foot{flex-direction:column;align-items:flex-start}.foot{text-align:center;align-items:center}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="index.html"><span class="mark">NR</span>Nisal's <b>Digital Space</b></a>
+<button class="menu" id="menu" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+<nav class="links" id="links"><a href="index.html">⌂ Home</a><a class="active" href="portfolio.html">▣ Portfolio</a><a href="newgames.html">🎮 Arcade</a><a href="calculator.html">▦ Calculator</a><a href="contact.html">✉ Contact</a></nav>
+</div></header>
+<main>
+<section class="wrap hero"><div>
+<span class="eyebrow">✦ A little about me</span><h1>Hi, I'm <span>Nisal Ranasinghe</span></h1>
+<div class="role">Student · ICT Enthusiast · Aspiring Developer · Leader</div><div class="rule"></div>
+<p class="intro">I'm a motivated student with a strong interest in information technology, leadership and creative activities. I enjoy exploring web development, learning new skills, taking part in school activities, and bringing ideas to life through technology and music.</p>
+<div class="actions"><a class="btn primary" href="#about">Explore My Profile →</a><a class="btn secondary" href="contact.html">Get in Touch</a></div>
+</div><aside class="hero-box"><div class="orbit"><i class="fa-solid fa-code"></i></div><h2>Learn · Create · Lead</h2><p>Curiosity turns ideas into possibilities.</p><div class="tags"><span>ICT</span><span>Web Development</span><span>Music</span><span>Leadership</span></div></aside></section>
+
+<section class="wrap content reveal" id="about"><div class="heading"><h2><i class="fa-solid fa-user-astronaut"></i>About <span>Me</span></h2></div><div class="panel"><p>Motivated student with strong interests in ICT, leadership and media activities such as radio presenting and music. I enjoy working with others, helping organise events, communicating ideas and developing my knowledge of technology. I am always interested in learning, improving and taking on new creative challenges.</p></div></section>
+
+<section class="wrap content reveal" id="education"><div class="heading"><h2><i class="fa-solid fa-graduation-cap"></i>Education & <span>Learning</span></h2></div><div class="panel"><div class="item"><div class="ico"><i class="fa-solid fa-school"></i></div><div><h3>School Education</h3><p>Grade 10 · English Medium</p><div class="subjects"><span>Information Communication Technology</span><span>Commerce</span><span>Western Music</span><span>Mathematics</span><span>Science</span><span>Sinhala</span><span>English</span><span>Buddhism</span><span>History</span></div></div></div></div></section>
+
+<section class="wrap content reveal" id="experience"><div class="heading"><h2><i class="fa-solid fa-people-group"></i>Leadership & <span>Activities</span></h2></div><div class="grid">
+<div class="panel timeline">
+<div class="item"><div class="ico"><i class="fa-solid fa-flag"></i></div><div><h3>Deputy Head Prefect</h3><p>Dhamma School</p></div></div>
+<div class="item"><div class="ico"><i class="fa-solid fa-user-tie"></i></div><div><h3>Prefect</h3><p>Dhamma School</p></div></div>
+<div class="item"><div class="ico"><i class="fa-solid fa-bullhorn"></i></div><div><h3>Announcer</h3><p>Dhamma School</p></div></div>
+<div class="item"><div class="ico"><i class="fa-solid fa-microphone-lines"></i></div><div><h3>Radio Host</h3><p>Kandurata FM</p></div></div>
+</div>
+<div class="panel timeline">
+<div class="item"><div class="ico"><i class="fa-solid fa-school-flag"></i></div><div><h3>Senior Monitor</h3><p>School leadership</p></div></div>
+<div class="item"><div class="ico"><i class="fa-solid fa-music"></i></div><div><h3>Senior Trumpeter</h3><p>School Western Music Band</p></div></div>
+<div class="item"><div class="ico"><i class="fa-solid fa-calendar-check"></i></div><div><h3>Event Organizer</h3><p>IT Society</p></div></div>
+<div class="item"><div class="ico"><i class="fa-solid fa-users"></i></div><div><h3>Society & Team Activities</h3><p>Athletic Team · Astronomy Society · Drama & Bakthi Gee Team</p></div></div>
+</div></div></section>
+
+<section class="wrap content reveal" id="skills"><div class="heading"><h2><i class="fa-solid fa-lightbulb"></i>My <span>Skills</span></h2></div><div class="panel skills">
+<span class="skill"><i class="fa-solid fa-people-group"></i>Leadership & Teamwork</span><span class="skill"><i class="fa-solid fa-calendar-days"></i>Event Organization</span><span class="skill"><i class="fa-solid fa-microphone"></i>Public Speaking</span><span class="skill"><i class="fa-solid fa-comments"></i>Communication</span><span class="skill"><i class="fa-solid fa-laptop-code"></i>Basic Web Development</span><span class="skill"><i class="fa-solid fa-computer"></i>ICT Knowledge</span>
+</div></section>
+
+<section class="wrap content reveal" id="achievements"><div class="heading"><h2><i class="fa-solid fa-trophy"></i>Achievements & <span>Recognition</span></h2></div><div class="grid">
+<div class="panel award"><i class="fa-solid fa-medal"></i><div><strong>Western Music — Merit</strong><span>2024</span></div></div>
+<div class="panel award"><i class="fa-solid fa-award"></i><div><strong>General Proficiency — Merit</strong><span>2024</span></div></div>
+<div class="panel award"><i class="fa-solid fa-music"></i><div><strong>Sinhala Day Singing — 2nd Place</strong><span>2025</span></div></div>
+<div class="panel award"><i class="fa-solid fa-microphone-lines"></i><div><strong>Sinhala Day Oratory — 2nd Place</strong><span>2025</span></div></div>
+</div></section>
+
+<section class="wrap content reveal" id="projects"><div class="heading"><h2><i class="fa-solid fa-code"></i>Projects & <span>Creative Work</span></h2></div><div class="grid">
+<div class="panel project"><div class="ico"><i class="fa-solid fa-globe"></i></div><div><h3>Nisal's Digital Space</h3><p>A personal website bringing together my portfolio, web projects, calculator and arcade.</p></div></div>
+<div class="panel project"><div class="ico"><i class="fa-solid fa-gamepad"></i></div><div><h3>Nisal's Arcade</h3><p>A collection of browser-based games created as part of my ongoing web development practice.</p></div></div>
+</div></section>
+
+<section class="wrap content reveal" id="interests"><div class="heading"><h2><i class="fa-solid fa-heart"></i>Interests & <span>Passions</span></h2></div><div class="interests">
+<div class="interest"><i class="fa-solid fa-laptop-code"></i>Software Engineering</div><div class="interest"><i class="fa-solid fa-code"></i>Web Development</div><div class="interest"><i class="fa-solid fa-radio"></i>Radio Broadcasting</div><div class="interest"><i class="fa-solid fa-music"></i>Music & Western Band</div><div class="interest"><i class="fa-solid fa-book-open"></i>Religious Studies</div><div class="interest"><i class="fa-solid fa-people-group"></i>Leadership & Community</div>
+</div></section>
+
+<section class="wrap content reveal"><div class="contact"><div><h2>Let's Connect!</h2><p>Have a question or want to get in touch? Visit my contact page.</p></div><a class="btn primary" href="contact.html"><i class="fa-solid fa-envelope"></i> Contact Me</a></div></section>
+</main>
+<footer><div class="wrap foot"><span><b>Nisal's Digital Space</b> · Portfolio</span><span>© 2027 Nisal Ranasinghe. All rights reserved.</span><div class="social"><a href="https://www.linkedin.com/in/nisaldanujaranasinghe/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a><a href="https://github.com/nisaldanuja" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a href="contact.html" aria-label="Contact"><i class="fa-solid fa-envelope"></i></a></div></div></footer>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';});
+const items=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target);}}),{threshold:.12});items.forEach(x=>observer.observe(x));}else{items.forEach(x=>x.classList.add('show'));}
+</script></body></html>
