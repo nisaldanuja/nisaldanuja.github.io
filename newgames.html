@@ -91,6 +91,14 @@
     .hero-pixel::after { content:""; position:absolute; left:8px; top:15px; width:5px; height:5px; background:#26334c; box-shadow:12px 0 0 #26334c, 5px 13px 0 -1px #fff0c4; }
     .gem { position:absolute; z-index:3; width:17px; height:22px; background:#73f4e0; clip-path:polygon(50% 0,100% 35%,80% 100%,20% 100%,0 35%); filter:drop-shadow(0 0 7px #4bdbc6); animation:floatGem 2s ease-in-out infinite; }
     .gem.g1 { left:29%; bottom:119px; }.gem.g2 { right:29%; bottom:159px; animation-delay:-.8s; }
+    /* SPACE INVADERS artwork */
+    .space-art { position:relative; background:radial-gradient(ellipse at 50% 100%,#123b61,#071426 72%); overflow:hidden; }
+    .space-art::before { content:""; position:absolute; inset:0; background-image:radial-gradient(#dff8ff 1px,transparent 1.5px),radial-gradient(#4cc9f0 1px,transparent 1.5px); background-size:47px 43px,71px 67px; background-position:4px 7px,22px 31px; opacity:.55; }
+    .space-art .invader { position:absolute; width:35px; height:24px; background:#8cffc1; clip-path:polygon(20% 0,80% 0,80% 20%,100% 20%,100% 70%,80% 70%,80% 100%,65% 100%,65% 80%,35% 80%,35% 100%,20% 100%,20% 70%,0 70%,0 20%,20% 20%); filter:drop-shadow(0 0 8px #8cffc1); }
+    .space-art .i1 { left:22%; top:49px; }.space-art .i2 { left:44%; top:38px; background:#4cc9f0; filter:drop-shadow(0 0 8px #4cc9f0); }.space-art .i3 { right:20%; top:55px; background:#c39bff; filter:drop-shadow(0 0 8px #c39bff); }
+    .space-art .invader.small { transform:scale(.72); top:103px; }.space-art .i4 { left:33%; }.space-art .i5 { right:31%; background:#ffcf70; filter:drop-shadow(0 0 8px #ffcf70); }
+    .space-art .player-ship { position:absolute; left:50%; bottom:28px; width:52px; height:43px; transform:translateX(-50%); background:#4cc9f0; clip-path:polygon(50% 0,100% 85%,65% 70%,50% 100%,35% 70%,0 85%); filter:drop-shadow(0 0 12px #4cc9f0); }
+    .space-art .laser { position:absolute; left:50%; bottom:75px; width:4px; height:42px; transform:translateX(-50%); border-radius:4px; background:#eaffff; box-shadow:0 0 12px #4cc9f0; }
     .card-body { display:flex; flex-direction:column; flex:1; padding:21px 22px 22px; }
     .card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
     .genre { color:var(--accent); font-size:10px; font-weight:850; letter-spacing:.15em; text-transform:uppercase; }
@@ -183,6 +191,16 @@
       </a>
     </section>
 
+      <a class="game-card" href="space-invaders.html" aria-label="Play Space Invaders">
+        <div class="art space-art" aria-hidden="true"><div class="invader i1"></div><div class="invader i2"></div><div class="invader i3"></div><div class="invader small i4"></div><div class="invader small i5"></div><div class="laser"></div><div class="player-ship"></div></div>
+        <div class="card-body">
+          <div class="card-top"><span class="genre">Arcade · Shooter</span><span class="number">GAME 04</span></div>
+          <h2>SPACE INVADERS</h2>
+          <p>Defend the galaxy, dodge incoming fire and clear the waves of invading aliens.</p>
+          <div class="features"><span><i class="fa-solid fa-rocket"></i> Laser fire</span><span><i class="fa-solid fa-heart"></i> 3 lives</span><span><i class="fa-solid fa-trophy"></i> High score</span></div>
+          <div class="play-link"><span>PLAY SPACE INVADERS</span><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+      </a>
     <footer class="site-footer">
 	    <div class="footer-inner">
     <p>© 2026 Nisal Ranasinghe | Portfolio Website</p>
